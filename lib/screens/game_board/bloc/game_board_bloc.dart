@@ -32,6 +32,14 @@ class GameBoardBloc {
     );
   }
 
+  void solve() {
+    List<int> gameData = _gameData.value;
+    gameData.remove(0);
+    gameData.sort();
+    gameData.add(0);
+    _gameData.add(gameData);
+  }
+
   void moveTile(int tilePostion) {
     if (_movableTiles.contains(tilePostion)) {
       List<int> gameData = _gameData.value;

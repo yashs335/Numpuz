@@ -1,4 +1,5 @@
 bool isListSorted(List<int> gameData) {
+  print(gameData);
   late List<int> list = [...gameData];
   list.remove(0);
   if (list.isEmpty || list.length == 1) {
