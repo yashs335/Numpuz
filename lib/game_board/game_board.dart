@@ -34,12 +34,17 @@ class _GameBoardState extends State<GameBoard> {
                   crossAxisCount: widget.numberOfRows,
                 ),
                 itemCount: widget.numberOfRows * widget.numberOfRows,
-                itemBuilder: (context, index) => Container(
-                  color: gameData[index] == 0 ? Colors.white : Colors.blueGrey,
-                  child: Center(
-                    child: Text(
-                      gameData[index] == 0 ? "" : '${gameData[index]}',
-                      style: const TextStyle(fontSize: 30),
+                itemBuilder: (context, index) => InkWell(
+                  onTap: () => _bloc.moveTile(index),
+                  child: Container(
+                    color: gameData[index] == 0
+                        ? Colors.white
+                        : Colors.blueGrey,
+                    child: Center(
+                      child: Text(
+                        gameData[index] == 0 ? "" : '${gameData[index]}',
+                        style: const TextStyle(fontSize: 30),
+                      ),
                     ),
                   ),
                 ),

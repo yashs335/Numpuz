@@ -2,12 +2,10 @@ import 'package:rxdart/subjects.dart';
 
 class GameBoardBloc {
   int _numberOfGrids = 0;
+  List<int> _movableTiles = [];
 
   final BehaviorSubject<List<int>> _gameData = BehaviorSubject.seeded([]);
   BehaviorSubject<List<int>> get gameData => _gameData;
-
-  final BehaviorSubject<List<int>> _movableTiles = BehaviorSubject.seeded([]);
-  BehaviorSubject<List<int>> get movableTiles => _movableTiles;
 
   void initGameData(int numberOfGrids) {
     _numberOfGrids = numberOfGrids;
@@ -22,15 +20,27 @@ class GameBoardBloc {
 
   void moveableTiles() {
     int fint0Pos = _gameData.value.indexOf(0);
-    List<int> movableNumbers = [
+    _movableTiles.addAll([]);
+    _movableTiles = [
       fint0Pos - _numberOfGrids,
       if ((fint0Pos + 1) % _numberOfGrids != 0) fint0Pos + 1,
       if ((fint0Pos) % _numberOfGrids != 0 || fint0Pos != 0) fint0Pos - 1,
       fint0Pos + _numberOfGrids,
     ];
-    movableNumbers.removeWhere(
+    _movableTiles.removeWhere(
       (element) => element < 0 || element > gameData.value.length,
     );
-    _movableTiles.add(movableNumbers);
+  }
+
+  void moveTile(int tilePostion) {
+    if (_movableTiles.contains(tilePostion)) {
+      List<int> gameData = _gameData.value;
+      final int tileValue = gameData[tilePostion];
+      final int zeroPosition = _gameData.value.indexOf(0);
+      gameData[tilePostion] = 0;
+      gameData[zeroPosition] = tileValue;
+      _gameData.add(gameData);
+    }
+    moveableTiles();
   }
 }
