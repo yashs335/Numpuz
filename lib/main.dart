@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:numpuz/game_board/game_board.dart';
+import 'package:numpuz/screens/game_board/game_board.dart';
+import 'package:numpuz/screens/home/home.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,11 +12,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'NumPuz',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: GameBoard(numberOfRows: 3),
+      home: Home(),
     );
   }
 }
