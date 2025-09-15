@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:numpuz/resources/res_colors.dart';
 import 'package:numpuz/screens/game_board/bloc/game_board_bloc.dart';
+import 'package:numpuz/screens/home/home.dart';
+import 'package:numpuz/utils/utils.dart';
 
 class GameBoard extends StatefulWidget {
   final int numberOfGrids;
@@ -16,7 +18,41 @@ class _GameBoardState extends State<GameBoard> {
   @override
   void initState() {
     _bloc.initGameData(widget.numberOfGrids);
+    listen();
     super.initState();
+  }
+
+  void listen() {
+    _bloc.gameData.listen((event) {
+      if (isListSorted(event) && event.last == 0) {
+        showWinMessage();
+      }
+    });
+  }
+
+  void showWinMessage() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Congratulations!'),
+        content: const Text('You have won the game!'),
+        actions: [
+          TextButton(
+            onPressed: () => navigateTo(GameBoard(numberOfGrids: 3)),
+            child: const Text('play again'),
+          ),
+          TextButton(
+            onPressed: () => navigateTo(Home()),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void navigateTo(Widget page) {
+    Navigator.pop(context);
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
   }
 
   @override
@@ -63,9 +99,10 @@ class _GameBoardState extends State<GameBoard> {
           ),
           child: StreamBuilder<List<int>>(
             stream: _bloc.gameData,
-            builder: (BuildContext context, AsyncSnapshot<List<int>> snapshot) {
+            builder: (_, snapshot) {
               final List<int> gameData = snapshot.data ?? [];
-              return gameData.isEmpty
+              return gameData.length !=
+                      widget.numberOfGrids * widget.numberOfGrids
                   ? const Center(child: Text('No Game Data'))
                   : GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),

@@ -14,7 +14,6 @@ class GameBoardBloc {
       (index) => index,
     );
     gameData.shuffle();
-    print(gameData);
     _gameData.add(gameData);
     moveableTiles();
   }

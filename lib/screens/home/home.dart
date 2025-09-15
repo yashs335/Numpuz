@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:numpuz/resources/res_colors.dart';
 import 'package:numpuz/screens/game_board/game_board.dart';
-import 'package:numpuz/screens/home/bloc/home_bloc.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -13,8 +12,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final HomeBloc _bloc = HomeBloc();
-
   @override
   void initState() {
     super.initState();
@@ -83,11 +80,5 @@ class _HomeState extends State<Home> {
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _bloc.dispose();
-    super.dispose();
   }
 }

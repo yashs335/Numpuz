@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:numpuz/screens/game_board/game_board.dart';
 import 'package:numpuz/screens/home/home.dart';
 
 void main() {
